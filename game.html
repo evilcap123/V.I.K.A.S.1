@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <base target="_self" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>V.I.K.A.S. - Gamified Learning for Class 6</title>
+    <meta
+      name="description"
+      content="Interactive educational games for 6th grade students with multilingual support"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#4F46E5",
+              secondary: "#10B981",
+              accent: "#F59E0B",
+              dark: "#1F2937",
+              light: "#F9FAFB",
+            },
+            animation: {
+              "bounce-slow": "bounce 2s infinite",
+              "pulse-slow": "pulse 3s infinite",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+      .game-card {
+        transition: all 0.3s ease;
+      }
+      .game-card:hover {
+        transform: translateY(-5px);
+      }
+      .language-option {
+        transition: all 0.2s ease;
+      }
+      .language-option:hover {
+        transform: scale(1.05);
+      }
+      .progress-bar {
+        transition: width 0.5s ease-in-out;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+    <!-- Header with Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-10">
+      <nav
+        class="container mx-auto px-4 py-3 flex justify-between items-center"
+      >
+        <div class="flex items-center">
+          <div
+            class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-bold text-xl mr-2"
+          >
+            VP
+          </div>
+          <h1 class="text-xl font-bold text-primary">V.I.K.A.S.</h1>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <div class="relative group">
+            <button
+              class="flex items-center px-3 py-2 rounded-lg bg-gray-100 hover:bg-gray-200"
+            >
+              <i class="fas fa-globe mr-2 text-primary"></i>
+              <span id="current-language">English</span>
+              <i class="fas fa-chevron-down ml-2 text-xs"></i>
+            </button>
+            <div
+              class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 hidden group-hover:block"
+            >
+              <a
+                href="#"
+                data-lang="en"
+                class="language-option block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                >English</a
+              >
+              <a
+                href="#"
+                data-lang="hi"
+                class="language-option block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                >Hindi (हिंदी)</a
+              >
+              <a
+                href="#"
+                data-lang="or"
+                class="language-option block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                >Odia (ଓଡ଼ିଆ)</a
+              >
+              <a
+                href="#"
+                data-lang="ta"
+                class="language-option block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                >Tamil (தமிழ்)</a
+              >
+              <a
+                href="#"
+                data-lang="te"
+                class="language-option block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                >Telugu (తెలుగు)</a
+              >
+            </div>
+          </div>
+
+          <div class="flex items-center bg-blue-50 rounded-full px-4 py-1">
+            <i class="fas fa-coins text-yellow-500 mr-2"></i>
+            <span class="font-semibold">250</span>
+          </div>
+
+          <div
+            class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center"
+          >
+            <i class="fas fa-user"></i>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+      <!-- Hero Section -->
+      <section
+        class="bg-gradient-to-r from-primary to-purple-600 rounded-2xl p-6 md:p-8 text-white mb-10 shadow-lg"
+      >
+        <div class="flex flex-col md:flex-row items-center">
+          <div class="md:w-2/3 mb-6 md:mb-0">
+            <h2
+              class="text-2xl md:text-3xl font-bold mb-4"
+              data-key="hero-title"
+            >
+              Welcome to VIKAS Learning Games!
+            </h2>
+            <p class="mb-6 opacity-90" data-key="hero-desc">
+              Play, learn and grow with our fun educational games designed
+              specially for Class 6 students.
+            </p>
+            <div class="flex space-x-4">
+              <button
+                class="bg-white text-primary px-6 py-2 rounded-full font-semibold hover:bg-gray-100 transition"
+                data-key="play-now"
+              >
+                Play Now
+              </button>
+              <button
+                class="border border-white px-6 py-2 rounded-full font-semibold hover:bg-white hover:text-primary transition"
+                data-key="learn-more"
+              >
+                Learn More
+              </button>
+            </div>
+          </div>
+          <div class="md:w-1/3 flex justify-center">
+            <div class="relative">
+              <div
+                class="w-40 h-40 md:w-48 md:h-48 bg-white bg-opacity-20 rounded-full flex items-center justify-center"
+              >
+                <i class="fas fa-gamepad text-5xl md:text-6xl"></i>
+              </div>
+              <div
+                class="absolute -top-2 -right-2 w-16 h-16 bg-accent rounded-full flex items-center justify-center animate-bounce"
+              >
+                <span class="text-white font-bold">10</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Progress Section -->
+      <section class="mb-10">
+        <h2
+          class="text-xl font-bold mb-4 text-dark flex items-center"
+          data-key="your-progress"
+        >
+          <i class="fas fa-chart-line mr-2 text-primary"></i>Your Learning
+          Progress
+        </h2>
+        <div class="bg-white rounded-xl p-4 shadow-md">
+          <div class="mb-2 flex justify-between">
+            <span class="text-sm font-medium" data-key="overall-progress"
+              >Overall Progress</span
+            >
+            <span class="text-sm font-semibold text-primary">35%</span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-2.5">
+            <div
+              class="bg-primary h-2.5 rounded-full progress-bar"
+              style="width: 35%"
+            ></div>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mt-6">
+            <div class="text-center">
+              <div
+                class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-2"
+              >
+                <i class="fas fa-puzzle-piece text-green-600"></i>
+              </div>
+              <p class="text-xs font-medium" data-key="puzzles">Puzzles</p>
+              <p class="text-xs text-gray-500">60%</p>
+            </div>
+            <div class="text-center">
+              <div
+                class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-2"
+              >
+                <i class="fas fa-book-open text-blue-600"></i>
+              </div>
+              <p class="text-xs font-medium" data-key="stories">Stories</p>
+              <p class="text-xs text-gray-500">25%</p>
+            </div>
+            <div class="text-center">
+              <div
+                class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-2"
+              >
+                <i class="fas fa-search text-yellow-600"></i>
+              </div>
+              <p class="text-xs font-medium" data-key="treasure-hunt">
+                Treasure Hunt
+              </p>
+              <p class="text-xs text-gray-500">40%</p>
+            </div>
+            <div class="text-center">
+              <div
+                class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-2"
+              >
+                <i class="fas fa-calculator text-purple-600"></i>
+              </div>
+              <p class="text-xs font-medium" data-key="math">Math</p>
+              <p class="text-xs text-gray-500">30%</p>
+            </div>
+            <div class="text-center">
+              <div
+                class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-2"
+              >
+                <i class="fas fa-flask text-red-600"></i>
+              </div>
+              <p class="text-xs font-medium" data-key="science">Science</p>
+              <p class="text-xs text-gray-500">20%</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Games Grid -->
+      <section class="mb-10">
+        <h2
+          class="text-xl font-bold mb-4 text-dark flex items-center"
+          data-key="learning-games"
+        >
+          <i class="fas fa-dice mr-2 text-primary"></i>Learning Games
+        </h2>
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6"
+        >
+          <!-- Game 1: Math Puzzle -->
+          <div
+            class="game-card bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg"
+          >
+            <div
+              class="h-32 bg-gradient-to-r from-cyan-500 to-blue-500 flex items-center justify-center"
+            >
+              <i class="fas fa-puzzle-piece text-white text-4xl"></i>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold mb-2" data-key="math-puzzle">
+                Math Puzzle Challenge
+              </h3>
+              <p class="text-sm text-gray-600 mb-4" data-key="math-puzzle-desc">
+                Solve puzzles using arithmetic operations
+              </p>
+              <div class="flex justify-between items-center">
+                <span
+                  class="text-xs px-2 py-1 bg-blue-100 text-blue-800 rounded-full"
+                  data-key="math"
+                  >Math</span
+                >
+                <button
+                  class="text-primary text-sm font-semibold"
+                  data-key="play"
+                  onclick="window.location.href='games/maths1.html'"
+                >
+                  Play
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Game 2: Science Adventure -->
+          <div
+            class="game-card bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg"
+          >
+            <div
+              class="h-32 bg-gradient-to-r from-green-500 to-emerald-500 flex items-center justify-center"
+            >
+              <i class="fas fa-microscope text-white text-4xl"></i>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold mb-2" data-key="science-adventure">
+                Physics Adventure
+              </h3>
+              <p
+                class="text-sm text-gray-600 mb-4"
+                data-key="science-adventure-desc"
+              >
+                Explore the world of science through stories
+              </p>
+              <div class="flex justify-between items-center">
+                <span
+                  class="text-xs px-2 py-1 bg-green-100 text-green-800 rounded-full"
+                  data-key="science"
+                  >Science</span
+                >
+                <button
+                  class="text-primary text-sm font-semibold"
+                  data-key="play"
+                  onclick="window.location.href='games/phy.html'"
+                >
+                  Play
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Game 3: Treasure Hunt -->
+          <div
+            class="game-card bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg"
+          >
+            <div
+              class="h-32 bg-gradient-to-r from-amber-500 to-orange-500 flex items-center justify-center"
+            >
+              <i class="fas fa-map-marked-alt text-white text-4xl"></i>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold mb-2" data-key="treasure-hunt">
+                Knowledge Treasure Hunt
+              </h3>
+              <p
+                class="text-sm text-gray-600 mb-4"
+                data-key="treasure-hunt-desc"
+              >
+                Find hidden treasures by solving riddles
+              </p>
+              <div class="flex justify-between items-center">
+                <span
+                  class="text-xs px-2 py-1 bg-amber-100 text-amber-800 rounded-full"
+                  data-key="general"
+                  >General</span
+                >
+                <button
+                  class="text-primary text-sm font-semibold"
+                  data-key="play"
+                  onclick="window.location.href='games/treasurehunt.html'"
+                >
+                  Play
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Game 4: Word Builder -->
+          <div
+            class="game-card bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg"
+          >
+            <div
+              class="h-32 bg-gradient-to-r from-violet-500 to-purple-600 flex items-center justify-center"
+            >
+              <i class="fas fa-font text-white text-4xl"></i>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold mb-2" data-key="word-builder">
+                Word Builder Puzzle
+              </h3>
+              <p
+                class="text-sm text-gray-600 mb-4"
+                data-key="word-builder-desc"
+              >
+                Build words and expand your vocabulary
+              </p>
+              <div class="flex justify-between items-center">
+                <span
+                  class="text-xs px-2 py-1 bg-violet-100 text-violet-800 rounded-full"
+                  data-key="language"
+                  >Language</span
+                >
+                <button
+                  class="text-primary text-sm font-semibold"
+                  data-key="play"
+                  onclick="window.location.href='games/eng.html'"
+                >
+                  Play
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Game 5: History Quest -->
+          <div
+            class="game-card bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg"
+          >
+            <div
+              class="h-32 bg-gradient-to-r from-rose-500 to-pink-600 flex items-center justify-center"
+            >
+              <i class="fas fa-landmark text-white text-4xl"></i>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold mb-2" data-key="history-quest">
+                Explore Space
+              </h3>
+              <p
+                class="text-sm text-gray-600 mb-4"
+                data-key="history-quest-desc"
+              >
+                Travel through time and explore the Galaxy
+              </p>
+              <div class="flex justify-between items-center">
+                <span
+                  class="text-xs px-2 py-1 bg-rose-100 text-rose-800 rounded-full"
+                  data-key="history"
+                  >Space</span
+                >
+                <button
+                  class="text-primary text-sm font-semibold"
+                  data-key="play"
+                  onclick="window.location.href='games/SpaceGame.html'"
+                >
+                  Play
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Game 6: Geography Explorer -->
+          <div
+            class="game-card bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg"
+          >
+            <div
+              class="h-32 bg-gradient-to-r from-teal-500 to-cyan-500 flex items-center justify-center"
+            >
+              <i class="fas fa-globe-asia text-white text-4xl"></i>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold mb-2" data-key="geography-explorer">
+                Geography Explorer
+              </h3>
+              <p
+                class="text-sm text-gray-600 mb-4"
+                data-key="geography-explorer-desc"
+              >
+                Discover countries, cultures and landmarks
+              </p>
+              <div class="flex justify-between items-center">
+                <span
+                  class="text-xs px-2 py-1 bg-teal-100 text-teal-800 rounded-full"
+                  data-key="geography"
+                  >Geography</span
+                >
+                <button
+                  class="text-primary text-sm font-semibold"
+                  data-key="play"
+                  onclick="window.location.href='games/geography.html'"
+                >
+                  Play
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Game 7: Math Racing -->
+          <div
+            class="game-card bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg"
+          >
+            <div
+              class="h-32 bg-gradient-to-r from-blue-600 to-indigo-700 flex items-center justify-center"
+            >
+              <i class="fas fa-car text-white text-4xl"></i>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold mb-2" data-key="math-racing">Math Racing</h3>
+              <p class="text-sm text-gray-600 mb-4" data-key="math-racing-desc">
+                Race against time with math problems
+              </p>
+              <div class="flex justify-between items-center">
+                <span
+                  class="text-xs px-2 py-1 bg-blue-100 text-blue-800 rounded-full"
+                  data-key="math"
+                  >Math</span
+                >
+                <button
+                  class="text-primary text-sm font-semibold"
+                  data-key="play"
+                  onclick="window.location.href='games/mathsRacing.html'"
+                >
+                  Play
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Game 8: Science Lab -->
+          <div
+            class="game-card bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg"
+          >
+            <div
+              class="h-32 bg-gradient-to-r from-lime-500 to-green-600 flex items-center justify-center"
+            >
+              <i class="fas fa-flask text-white text-4xl"></i>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold mb-2" data-key="science-lab">
+                Virtual Science Lab
+              </h3>
+              <p class="text-sm text-gray-600 mb-4" data-key="science-lab-desc">
+                Perform experiments in a virtual lab
+              </p>
+              <div class="flex justify-between items-center">
+                <span
+                  class="text-xs px-2 py-1 bg-lime-100 text-lime-800 rounded-full"
+                  data-key="science"
+                  >Science</span
+                >
+                <button
+                  class="text-primary text-sm font-semibold"
+                  data-key="play"
+                  onclick="window.location.href='games/vscience.html'"
+                >
+                  Play
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Game 9: Language Puzzle -->
+          <div
+            class="game-card bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg"
+          >
+            <div
+              class="h-32 bg-gradient-to-r from-purple-500 to-fuchsia-600 flex items-center justify-center"
+            >
+              <i class="fas fa-puzzle-piece text-white text-4xl"></i>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold mb-2" data-key="language-puzzle">
+                Language Puzzle
+              </h3>
+              <p
+                class="text-sm text-gray-600 mb-4"
+                data-key="language-puzzle-desc"
+              >
+                Solve puzzles to learn grammar
+              </p>
+              <div class="flex justify-between items-center">
+                <span
+                  class="text-xs px-2 py-1 bg-purple-100 text-purple-800 rounded-full"
+                  data-key="language"
+                  >Language</span
+                >
+                <button
+                  class="text-primary text-sm font-semibold"
+                  data-key="play"
+                  onclick="window.location.href='games/langpuz.html'"
+                >
+                  Play
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Game 10: Eco Warrior -->
+          <div
+            class="game-card bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg"
+          >
+            <div
+              class="h-32 bg-gradient-to-r from-emerald-500 to-green-700 flex items-center justify-center"
+            >
+              <i class="fas fa-leaf text-white text-4xl"></i>
+            </div>
+            <div class="p-4">
+              <h3 class="font-bold mb-2" data-key="eco-warrior">Eco Warrior</h3>
+              <p class="text-sm text-gray-600 mb-4" data-key="eco-warrior-desc">
+                Learn about environment while saving the planet
+              </p>
+              <div class="flex justify-between items-center">
+                <span
+                  class="text-xs px-2 py-1 bg-emerald-100 text-emerald-800 rounded-full"
+                  data-key="environment"
+                  >Environment</span
+                >
+                <button
+                  class="text-primary text-sm font-semibold"
+                  data-key="play"
+                  onclick="window.location.href='games/ecosys.html'"
+                >
+                  Play
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categories Section -->
+      <section class="mb-10">
+        <h2
+          class="text-xl font-bold mb-4 text-dark flex items-center"
+          data-key="browse-categories"
+        >
+          <i class="fas fa-folder-open mr-2 text-primary"></i>Browse by
+          Simulation Category
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+  <a
+    href="https://www.myscheme.gov.in/schemes/pmvs"
+    target="_blank"
+    class="block bg-white rounded-xl p-4 text-center shadow-md hover:shadow-lg transition"
+  >
+    <div
+      class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-3"
+    >
+      <i class="fas fa-user-graduate text-amber-600 text-xl"></i>
+    </div>
+    <h3 class="font-semibold" data-key="welfare-scheme">
+      Student Welfare Scheme
+    </h3>
+    <p class="text-xs text-gray-500"></p>
+  </a>
+
+  <a
+    href="https://eyes.nasa.gov/apps/mars2020/#/home"
+    target="_blank"
+    class="block bg-white rounded-xl p-4 text-center shadow-md hover:shadow-lg transition"
+  >
+    <div
+      class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-3"
+    >
+      <i class="fas fa-flask text-amber-600 text-xl"></i>
+    </div>
+    <h3 class="font-semibold" data-key="science">
+      Science
+    </h3>
+    <p class="text-xs text-gray-500"></p>
+  </a>
+
+  <a
+    href="https://unstop.com/"
+    target="_blank"
+    class="block bg-white rounded-xl p-4 text-center shadow-md hover:shadow-lg transition"
+  >
+    <div
+      class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-3"
+    >
+      <i class="fas fa-briefcase text-amber-600 text-xl"></i>
+    </div>
+    <h3 class="font-semibold" data-key="social-studies">
+      Tata Unstop
+    </h3>
+    <p class="text-xs text-gray-500"></p>
+  </a>
+
+  <a
+    href="https://pminternship.mca.gov.in/login/"
+    target="_blank"
+    class="block bg-white rounded-xl p-4 text-center shadow-md hover:shadow-lg transition"
+  >
+    <div
+      class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-3"
+    >
+      <i class="fas fa-id-card text-amber-600 text-xl"></i>
+    </div>
+    <h3 class="font-semibold" data-key="social-studies">
+      PM Internship
+    </h3>
+    <p class="text-xs text-gray-500"></p>
+  </a>
+</div>
+
+          
+      </section>
+    </main>
+
+    <footer class="bg-dark text-white py-10">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div>
+            <h3 class="text-lg font-bold mb-4">V.I.K.A.S.</h3>
+            <p class="text-gray-400 text-sm" data-key="footer-desc">
+              Making learning fun and engaging for class 6 students through
+              educational games.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-semibold mb-4" data-key="quick-links">
+              Quick Links
+            </h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="dashboard.html"
+                  class="text-gray-400 hover:text-white text-sm"
+                  data-key="home"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white text-sm"
+                  data-key="all-games"
+                  >All Games</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white text-sm"
+                  data-key="about-us"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white text-sm"
+                  data-key="contact"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-semibold mb-4" data-key="categories">Categories</h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white text-sm"
+                  data-key="math"
+                  >Math</a
+                >
+              </li>
+              <li></li>
+              <li>
+                <button
+                  onclick="window.open('https://phet.colorado.edu/sims/html/generator/latest/generator_all.html', '_blank')"
+                  class="text-gray-400 hover:text-white text-sm"
+                  data-key="science"
+                >
+                  Science
+                </button>
+              </li>
+
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white text-sm"
+                  data-key="language"
+                  >Language</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white text-sm"
+                  data-key="social-studies"
+                  href=""
+                  >Social Studies</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-semibold mb-4" data-key="connect">
+              Connect With Us
+            </h4>
+            <div class="flex space-x-4 mb-4">
+              <a
+                href="#"
+                class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-primary"
+              >
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a
+                href="#"
+                class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-primary"
+              >
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a
+                href="#"
+                class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-primary"
+              >
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a
+                href="#"
+                class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-primary"
+              >
+                <i class="fab fa-youtube"></i>
+              </a>
+            </div>
+            <p class="text-gray-400 text-sm" data-key="newsletter">
+              Subscribe to our newsletter
+            </p>
+            <div class="mt-2 flex">
+              <input
+                type="email"
+                placeholder="Your email"
+                class="px-3 py-2 bg-gray-700 text-white rounded-l-md text-sm focus:outline-none focus:ring-1 focus:ring-primary"
+              />
+              <button
+                class="bg-primary px-3 py-2 rounded-r-md text-sm"
+                data-key="subscribe"
+              >
+                Subscribe
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-gray-700 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center"
+        >
+          <p class="text-gray-400 text-sm mb-4 md:mb-0">
+            &copy; 2023 EduPlay. All rights reserved.
+          </p>
+          <div class="flex space-x-6">
+            <a
+              href="#"
+              class="text-gray-400 hover:text-white text-sm"
+              data-key="privacy"
+              >Privacy Policy</a
+            >
+            <a
+              href="#"
+              class="text-gray-400 hover:text-white text-sm"
+              data-key="terms"
+              >Terms of Service</a
+            >
+            <a
+              href="#"
+              class="text-gray-400 hover:text-white text-sm"
+              data-key="help"
+              >Help Center</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Language data
+      const translations = {
+        en: {
+          "hero-title": "Welcome to EduPlay Learning Games!",
+          "hero-desc":
+            "Play, learn and grow with our fun educational games designed specially for Class 6 students.",
+          "play-now": "Play Now",
+          "learn-more": "Learn More",
+          "your-progress": "Your Learning Progress",
+          "overall-progress": "Overall Progress",
+          puzzles: "Puzzles",
+          stories: "Stories",
+          "treasure-hunt": "Treasure Hunt",
+          math: "Math",
+          science: "Science",
+          "learning-games": "Learning Games",
+          "math-puzzle": "Math Puzzle Challenge",
+          "math-puzzle-desc": "Solve puzzles using arithmetic operations",
+          "science-adventure": "Science Adventure",
+          "science-adventure-desc":
+            "Explore the world of science through stories",
+          "treasure-hunt": "Knowledge Treasure Hunt",
+          "treasure-hunt-desc": "Find hidden treasures by solving riddles",
+          "word-builder": "Word Builder",
+          "word-builder-desc": "Build words and expand your vocabulary",
+          "history-quest": "History Quest",
+          "history-quest-desc": "Travel through time and explore history",
+          "geography-explorer": "Geography Explorer",
+          "geography-explorer-desc":
+            "Discover countries, cultures and landmarks",
+          "math-racing": "Math Racing",
+          "math-racing-desc": "Race against time with math problems",
+          "science-lab": "Virtual Science Lab",
+          "science-lab-desc": "Perform experiments in a virtual lab",
+          "language-puzzle": "Language Puzzle",
+          "language-puzzle-desc": "Solve puzzles to learn grammar",
+          "eco-warrior": "Eco Warrior",
+          "eco-warrior-desc": "Learn about environment while saving the planet",
+          general: "General",
+          language: "Language",
+          history: "History",
+          geography: "Geography",
+          environment: "Environment",
+          play: "Play",
+          "browse-categories": "Browse by Category",
+          "social-studies": "Social Studies",
+          "footer-desc":
+            "Making learning fun and engaging for class 6 students through educational games.",
+          "quick-links": "Quick Links",
+          home: "Home",
+          "all-games": "All Games",
+          "about-us": "About Us",
+          contact: "Contact",
+          categories: "Categories",
+          connect: "Connect With Us",
+          newsletter: "Subscribe to our newsletter",
+          subscribe: "Subscribe",
+          privacy: "Privacy Policy",
+          terms: "Terms of Service",
+          help: "Help Center",
+        },
+        hi: {
+          "hero-title": "एडुप्ले लर्निंग गेम्स में आपका स्वागत है!",
+          "hero-desc":
+            "कक्षा 6 के छात्रों के लिए विशेष रूप से डिज़ाइन किए गए हमारे मजेदार शैक्षिक खेलों के साथ खेलें, सीखें और बढ़ें।",
+          "play-now": "अभी खेलें",
+          "learn-more": "और जानें",
+          "your-progress": "आपकी सीखने की प्रगति",
+          "overall-progress": "कुल प्रगति",
+          puzzles: "पहेलियाँ",
+          stories: "कहानियाँ",
+          "treasure-hunt": "खजाना खोज",
+          math: "गणित",
+          science: "विज्ञान",
+          "learning-games": "शिक्षण खेल",
+          "math-puzzle": "गणित पहेली चुनौती",
+          "math-puzzle-desc":
+            "अंकगणितीय संक्रियाओं का उपयोग करके पहेलियों को हल करें",
+          "science-adventure": "विज्ञान साहसिक",
+          "science-adventure-desc":
+            "कहानियों के माध्यम से विज्ञान की दुनिया का अन्वेषण करें",
+          "treasure-hunt": "ज्ञान खजाना खोज",
+          "treasure-hunt-desc": "पहेलियों को हल करके छिपे हुए खजाने ढूंढें",
+          "word-builder": "शब्द निर्माता",
+          "word-builder-desc": "शब्द बनाएं और अपनी शब्दावली का विस्तार करें",
+          "history-quest": "इतिहास खोज",
+          "history-quest-desc":
+            "समय के माध्यम से यात्रा करें और इतिहास का अन्वेषण करें",
+          "geography-explorer": "भूगोल अन्वेषक",
+          "geography-explorer-desc": "देशों, संस्कृतियों और स्थलों की खोज करें",
+          "math-racing": "गणित रेसिंग",
+          "math-racing-desc": "गणित की समस्याओं के साथ समय के विरुद्ध दौड़",
+          "science-lab": "आभासी विज्ञान प्रयोगशाला",
+          "science-lab-desc": "आभासी प्रयोगशाला में प्रयोग करें",
+          "language-puzzle": "भाषा पहेली",
+          "language-puzzle-desc": "व्याकरण सीखने के लिए पहेलियों को हल करें",
+          "eco-warrior": "पर्यावरण योद्धा",
+          "eco-warrior-desc": "ग्रह को बचाते हुए पर्यावरण के बारे में जानें",
+          general: "सामान्य",
+          language: "भाषा",
+          history: "इतिहास",
+          geography: "भूगोल",
+          environment: "पर्यावरण",
+          play: "खेलें",
+          "browse-categories": "श्रेणी के अनुसार ब्राउज़ करें",
+          "social-studies": "सामाजिक अध्ययन",
+          "footer-desc":
+            "कक्षा 6 के छात्रों के लिए शैक्षिक खेलों के माध्यम से सीखने को मजेदार और आकर्षक बनाना।",
+          "quick-links": "त्वरित लिंक",
+          home: "होम",
+          "all-games": "सभी खेल",
+          "about-us": "हमारे बारे में",
+          contact: "संपर्क करें",
+          categories: "श्रेणियाँ",
+          connect: "हमसे जुड़ें",
+          newsletter: "हमारे न्यूज़लेटर की सदस्यता लें",
+          subscribe: "सदस्यता लें",
+          privacy: "गोपनीयता नीति",
+          terms: "सेवा की शर्तें",
+          help: "सहायता केंद्र",
+        },
+        or: {
+          "hero-title": "ଏଡୁପ୍ଲେ ଲର୍ନିଂ ଗେମ୍ସକୁ ସ୍ୱାଗତ!",
+          "hero-desc":
+            "କ୍ଲାସ 6 ଛାତ୍ରଛାତ୍ରୀମାନଙ୍କ ପାଇଁ ବିଶେଷ ଭାବରେ ଡିଜାଇନ୍ କରାଯାଇଥିବା ଆମର ମଜାଦାର ଶିକ୍ଷାମୂଳକ ଖେଳଗୁଡ଼ିକ ସହିତ ଖେଳ, ଶିଖ ଏବଂ ବୃଦ୍ଧି କର |",
+          "play-now": "ବର୍ତ୍ତମାନ ଖେଳନ୍ତୁ",
+          "learn-more": "ଅଧିକ ଜାଣନ୍ତୁ",
+          "your-progress": "ଆପଣଙ୍କର ଶିକ୍ଷା ପ୍ରଗତି",
+          "overall-progress": "ସର୍ବମୋଟ ପ୍ରଗତି",
+          puzzles: "ପଜଲ୍",
+          stories: "ଗପଗୁଡିକ",
+          "treasure-hunt": "ଧନଭଣ୍ଡାର ଖୋଜ",
+          math: "ଗଣିତ",
+          science: "ବିଜ୍ଞାନ",
+          "learning-games": "ଶିକ୍ଷଣୀୟ ଖେଳ",
+          "math-puzzle": "ଗଣିତ ପଜଲ୍ ଚ୍ୟାଲେଞ୍ଜ",
+          "math-puzzle-desc": "ଅଙ୍କଗଣିତ କ୍ରିୟା ବ୍ୟବହାର କରି ପଜଲ୍ ସମାଧାନ କରନ୍ତୁ",
+          "science-adventure": "ବିଜ୍ଞାନ ଦୁଃସାହସ",
+          "science-adventure-desc":
+            "ଗପଗୁଡ଼ିକ ମାଧ୍ୟମରେ ବିଜ୍ଞାନର ଦୁନିଆ ଅନୁସନ୍ଧାନ କରନ୍ତୁ",
+          "treasure-hunt": "ଜ୍ଞାନ ଧନଭଣ୍ଡାର ଖୋଜ",
+          "treasure-hunt-desc": "ପହେଲି ସମାଧାନ କରି ଲୁକ୍କାୟିତ ଧନଭଣ୍ଡାର ଖୋଜନ୍ତୁ",
+          "word-builder": "ଶବ୍ଦ ନିର୍ମାତା",
+          "word-builder-desc":
+            "ଶବ୍ଦ ଗଠନ କରନ୍ତୁ ଏବଂ ଆପଣଙ୍କର ଶବ୍ଦାବଳୀ ବିସ୍ତାର କରନ୍ତୁ",
+          "history-quest": "ଇତିହାସ ଅନୁସନ୍ଧାନ",
+          "history-quest-desc":
+            "ସମୟ ମାଧ୍ୟମରେ ଭ୍ରମଣ କରନ୍ତୁ ଏବଂ ଇତିହାସ ଅନୁସନ୍ଧାନ କରନ୍ତୁ",
+          "geography-explorer": "ଭୂଗୋଳ ଅନୁସନ୍ଧାନକାରୀ",
+          "geography-explorer-desc":
+            "ଦେଶଗୁଡିକ, ସଂସ୍କୃତି ଏବଂ ଲ୍ୟାଣ୍ଡମାର୍କଗୁଡିକ ଖୋଜନ୍ତୁ",
+          "math-racing": "ଗଣିତ ରେସିଂ",
+          "math-racing-desc": "ଗଣିତ ସମସ୍ୟା ସହିତ ସମୟ ବିରୁଦ୍ଧରେ ରେସ୍",
+          "science-lab": "ଭର୍ଚୁଆଲ୍ ବିଜ୍ଞାନ ଲ୍ୟାବ",
+          "science-lab-desc": "ଏକ ଭର୍ଚୁଆଲ୍ ଲ୍ୟାବରେ ପ୍ରୟୋଗ କରନ୍ତୁ",
+          "language-puzzle": "ଭାଷା ପଜଲ୍",
+          "language-puzzle-desc": "ବ୍ୟାକରଣ ଶିଖିବା ପାଇଁ ପଜଲ୍ ସମାଧାନ କରନ୍ତୁ",
+          "eco-warrior": "ପରିବେଶ ଯୋଦ୍ଧା",
+          "eco-warrior-desc": "ଗ୍ରହକୁ ବଞ୍ଚାଇବା ସମୟରେ ପରିବେଶ ବିଷୟରେ ଶିଖନ୍ତୁ",
+          general: "ସାଧାରଣ",
+          language: "ଭାଷା",
+          history: "ଇତିହାସ",
+          geography: "ଭୂଗୋଳ",
+          environment: "ପରିବେଶ",
+          play: "ଖେଳ",
+          "browse-categories": "ଶ୍ରେଣୀ ଅନୁସାରେ ବ୍ରାଉଜ୍ କରନ୍ତୁ",
+          "social-studies": "ସାମାଜିକ ଅଧ୍ୟୟନ",
+          "footer-desc":
+            "ଶ୍ରେଣୀ 6 ଛାତ୍ରଛାତ୍ରୀମାନଙ୍କ ପାଇଁ ଶିକ୍ଷାମୂଳକ ଖେଳଗୁଡ଼ିକ ମାଧ୍ୟମରେ ଶିକ୍ଷାକୁ ମଜାଦାର ଏବଂ ଆକର୍ଷଣୀୟ କରିବା |",
+          "quick-links": "ଦ୍ରୁତ ଲିଙ୍କ୍",
+          home: "ହୋମ୍",
+          "all-games": "ସମସ୍ତ ଖେଳ",
+          "about-us": "ଆମ ବିଷୟରେ",
+          contact: "ଯୋଗାଯୋଗ କରନ୍ତୁ",
+          categories: "ଶ୍ରେଣୀଗୁଡିକ",
+          connect: "ଆମ ସହିତ ଯୋଗାଯୋଗ କରନ୍ତୁ",
+          newsletter: "ଆମର ସମ୍ବାଦପତ୍ରକୁ ସବସ୍କ୍ରାଇବ କରନ୍ତୁ",
+          subscribe: "ସବସ୍କ୍ରାଇବ୍",
+          privacy: "ଗୋପନୀୟତା ନୀତି",
+          terms: "ସେବା ଶର୍ତ୍ତାବଳୀ",
+          help: "ସହାୟତା କେନ୍ଦ୍ର",
+        },
+      };
+
+      // Set initial language
+      let currentLanguage = "en";
+
+      // Language switcher functionality
+      document.querySelectorAll(".language-option").forEach((option) => {
+        option.addEventListener("click", function (e) {
+          e.preventDefault();
+          const lang = this.getAttribute("data-lang");
+          changeLanguage(lang);
+
+          // Update current language display
+          document.getElementById("current-language").textContent =
+            this.textContent;
+        });
+      });
+
+      // Function to change language
+      function changeLanguage(lang) {
+        currentLanguage = lang;
+
+        // Update all elements with data-key attribute
+        document.querySelectorAll("[data-key]").forEach((element) => {
+          const key = element.getAttribute("data-key");
+          if (translations[lang] && translations[lang][key]) {
+            element.textContent = translations[lang][key];
+          }
+        });
+
+        // Update input placeholders
+        const emailInput = document.querySelector('input[type="email"]');
+        if (
+          emailInput &&
+          translations[lang] &&
+          translations[lang]["your-email"]
+        ) {
+          emailInput.placeholder = translations[lang]["your-email"];
+        }
+      }
+
+      // Game card interaction
+      document.querySelectorAll(".game-card").forEach((card) => {
+        card.addEventListener("click", function () {
+          // Add animation to indicate game is starting
+          this.style.transform = "scale(0.95)";
+          setTimeout(() => {
+            this.style.transform = "";
+            alert("Game loading functionality would be implemented here!");
+          }, 200);
+        });
+      });
+
+      // Initialize tooltips for icons
+      document.querySelectorAll("[data-tooltip]").forEach((element) => {
+        element.addEventListener("mouseenter", function () {
+          // Tooltip implementation would go here
+        });
+      });
+    </script>
+  </body>
+</html>
